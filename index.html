@@ -5,41 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mango Pickle | Khatta Aam Co.</title>
 <meta name="description" content="Concept demo: a scroll-driven website for a fictional small-batch mango pickle brand.">
-
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,800;1,9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#f4eee1;--red:#a3101a;--deep:#8f0c14;--ink:#2a0b0b}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--cream)}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.serif{font-family:Fraunces,Georgia,serif}
+#load{position:fixed;inset:0;background:var(--cream);z-index:100;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#load.off{opacity:0;visibility:hidden}
+#load div{font:800 22px Fraunces,serif;color:var(--red);animation:pl 1s infinite alternate}
+@keyframes pl{to{opacity:.3}}
 nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
-nav .lg svg{width:26px;height:26px;display:block}nav .lg{color:var(--red);transition:color .4s}body.dark nav .lg{color:var(--cream)}
-nav ul{display:flex;gap:34px;list-style:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:color .4s}
+nav .lg{color:var(--red);transition:color .4s}nav .lg svg{width:26px;height:26px;display:block}
+body.dark nav .lg{color:var(--cream)}
+nav ul{display:flex;gap:34px;list-style:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:color .4s;color:var(--red)}
+body.dark nav ul{color:var(--cream)}
 nav a{color:inherit;text-decoration:none}
-.pill{background:var(--red);color:#fff!important;padding:11px 20px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:0;cursor:pointer;transition:.25s;box-shadow:0 6px 20px #0003}
+.pill{background:var(--red);color:#fff!important;padding:11px 20px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:0;cursor:pointer;transition:.25s;box-shadow:0 6px 20px #0003;display:inline-block;text-decoration:none}
 .pill:hover{transform:translateY(-2px);background:#c3121e}
-body.dark nav ul{color:#f4eee1}
 body.dark nav .pill{background:var(--cream);color:var(--red)!important}
 .track{height:900vh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--cream)}
 .layer{position:absolute;inset:0;will-change:transform,opacity}
-.layer img{width:100%;height:100%;object-fit:cover;display:block}
+.box{position:absolute;left:0;top:0;width:100%;height:100%}
+.box>img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+.box>img.ok{opacity:1}
 #red{background:radial-gradient(ellipse at 50% 40%,#b0111b,#7d0910 85%);transform:translateY(100%)}
 .sc{opacity:0}
-#hero img{object-position:50% 70%}
-#hero .full{position:absolute;inset:0;opacity:0;transition:opacity .9s .5s}
-#hero.in .full{opacity:1}
-#hero.in .fall{opacity:1}
-.title{position:absolute;left:0;right:0;top:11vh;text-align:center;font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,12.5vw,190px);line-height:1;color:var(--red);letter-spacing:-.035em;opacity:0;transform:translateY(30px);transition:1s .9s cubic-bezier(.2,.8,.2,1);z-index:2;white-space:nowrap}
+/* hero */
+#hero .full{transition:opacity 1.2s}
+#hero .full.ok{opacity:0}
+#hero.done .full.ok{opacity:1}
+.mg{position:absolute;width:9.5%;top:-30%;left:var(--x);opacity:0;transform:translate(-50%,-50%) rotate(var(--r0));z-index:2;filter:drop-shadow(0 12px 10px #0003);pointer-events:none}
+#hero.drop .mg{animation:fall var(--d) var(--w) cubic-bezier(.55,0,.85,.45) forwards}
+#hero.done .mg{opacity:0!important;animation:none;transition:opacity .6s}
+@keyframes fall{0%{top:-25%;opacity:1;transform:translate(-50%,-50%) rotate(var(--r0))}78%{top:var(--y);opacity:1;transform:translate(-50%,-50%) rotate(var(--r1))}88%{top:calc(var(--y) - 3%);opacity:1}100%{top:var(--y);opacity:1;transform:translate(-50%,-50%) rotate(var(--r1))}}
+.title{position:absolute;left:0;right:0;top:9vh;text-align:center;font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,12.5vw,190px);line-height:1;color:var(--red);letter-spacing:-.035em;opacity:0;transform:translateY(40px) scale(.96);transition:1.1s cubic-bezier(.2,.8,.2,1);z-index:3;white-space:nowrap;pointer-events:none}
 .title i{font-weight:900}
-#hero.in .title{opacity:1;transform:none}
-.small{position:absolute;bottom:4vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);z-index:3;opacity:0;transition:opacity 1s 1.4s}
+#hero.done .title{opacity:1;transform:none}
+.small{position:absolute;bottom:4vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);z-index:3;opacity:0;transition:opacity 1s .4s}
 .small.l{left:4vw;max-width:210px;line-height:1.7;letter-spacing:.06em;text-transform:none;font-size:12px;color:#5a2a2a}
 .small.r{right:4vw;display:flex;gap:8px;align-items:center}
-#hero.in .small{opacity:1}
-.hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);opacity:0;transition:opacity 1s 1.6s}
-#hero.in .hint{opacity:.8}
+.hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);opacity:0;transition:opacity 1s .6s}
+#hero.done .small,#hero.done .hint{opacity:.9}
 .hint:after{content:"";display:block;width:1px;height:26px;margin:8px auto 0;background:var(--red);animation:dr 1.6s infinite}
 @keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* steps */
@@ -52,6 +60,10 @@ body.dark nav .pill{background:var(--cream);color:var(--red)!important}
 .stp h3{font-family:Fraunces,serif;font-size:22px;margin-bottom:8px}
 .stp p{font-size:13px;line-height:1.7;color:#f4eee1cc}
 /* product */
+#pfull{clip-path:inset(86% 0 0 0);transition:none!important}
+#spice{position:absolute;inset:0;pointer-events:none;opacity:0}
+#spice i{position:absolute;top:24%;width:.9%;aspect-ratio:1;border-radius:50%;background:var(--c);animation:sp 1.1s var(--d) infinite linear;opacity:0}
+@keyframes sp{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:1;transform:translate(var(--dx),var(--h))}}
 .prod{position:absolute;left:6vw;top:50%;transform:translateY(-50%);z-index:12;color:#f4eee1;width:min(340px,88vw);opacity:0;pointer-events:none}
 .prod .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f4eee1aa;margin-bottom:12px}
 .prod h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,3.2vw,38px);line-height:1.12;margin-bottom:22px}
@@ -59,34 +71,25 @@ body.dark nav .pill{background:var(--cream);color:var(--red)!important}
 .sz button{flex:1;background:#00000030;border:1.5px solid #f4eee155;color:#f4eee1;border-radius:12px;padding:10px 6px;cursor:pointer;font:600 15px Fraunces,serif;transition:.25s}
 .sz button small{display:block;font:500 9px Inter;letter-spacing:.14em;opacity:.7;margin-bottom:3px}
 .sz button.on{background:var(--cream);color:var(--red);border-color:var(--cream)}
-.q{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.q span{display:flex;align-items:center;gap:12px;background:#00000030;border-radius:99px;padding:4px 6px}
+.q{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:12px}
+.q span.c{display:flex;align-items:center;gap:12px;background:#00000030;border-radius:99px;padding:4px 6px}
 .q button{width:28px;height:28px;border-radius:50%;border:0;background:var(--cream);color:var(--red);font-size:16px;cursor:pointer}
-.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .tot{font-family:Fraunces,serif;font-size:20px}
 .toast{margin-top:14px;font-size:12px;color:#f2b134;min-height:18px}
-.on-prod .prod{pointer-events:auto}
-#fl{position:absolute;inset:0;z-index:5;pointer-events:none}
-/* footer */
 footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
 .fg{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:30px;font-size:13px}
 .fg h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-.fg a{display:block;color:#4a2323;text-decoration:none;margin-bottom:9px}
+.fg a:not(.pill){display:block;color:#4a2323;text-decoration:none;margin-bottom:9px}
 .fg p{max-width:260px;line-height:1.7;color:#4a2323;margin:14px 0 20px}
 .cp{margin-top:7vh;font-size:11px;color:#8b6b6b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #a3101a22;padding-top:18px}
 @media(max-width:760px){
  nav ul{display:none}
- .title{top:12vh;font-size:clamp(46px,17vw,120px);line-height:.95;white-space:normal;padding:0 4vw}
+ .title{top:11vh;font-size:clamp(46px,17vw,120px);line-height:.95;white-space:normal;padding:0 4vw}
  .small.l,.small.r{display:none}
- .layer img{height:54vh;margin-top:12vh;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
- #hero img{height:58vh;margin-top:34vh;object-position:50% 60%}
- #hero .full{height:58vh;margin-top:34vh}
+ .box>img{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
  .hint{bottom:2.5vh}
  .steps{left:6vw;top:auto;bottom:21vh;transform:none;width:88vw}
  .stp{top:48px}
- #mangoes img{object-position:50% 50%}
- #cubes img,#spiced img{object-position:50% 50%}
- #product img{object-position:70% 50%;}
  .prod{top:auto;bottom:5vh;transform:none;left:5vw;width:90vw}
  .prod h2{font-size:21px;margin-bottom:14px}
  .sz{margin-bottom:12px}
@@ -97,27 +100,30 @@ footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
 </style>
 </head>
 <body>
+<div id="load"><div>Khatta Aam Co.</div></div>
 <nav>
  <a class="lg" href="#" aria-label="Khatta Aam Co."><svg viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="currentColor"/><path d="M34 8c-2-5 2-7 8-5-2 4-4 7-8 5z" fill="currentColor"/></svg></a>
  <ul><li><a href="#">Our process</a></li><li><a href="#">Shop</a></li><li><a href="#">Contact</a></li></ul>
  <a class="pill" href="#" id="navOrder">Order now</a>
 </nav>
-
 <div class="track" id="track">
  <div class="stage" id="stage">
-  <div class="layer" id="hero">
-   <img data-src="crate-empty" alt="Empty red crate">
-   <img class="full" data-src="crate-full" alt="Red crate full of raw green mangoes">
+  <div class="layer" id="hero"><div class="box" data-pos="0.5,0.62" data-top="0.34">
+   <img data-src="crate-empty" alt="Empty red crate"><img class="full" data-src="crate-full" alt="Red crate full of raw green mangoes">
+   <div id="mgs"></div>
+  </div>
    <div class="title">Mango <i>Pickle</i></div>
    <div class="small l">Raw green mangoes, picked at dawn and packed by hand in small batches.</div>
    <div class="small r"><svg width="14" height="14" viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="#a3101a"/></svg> Khatta Aam Co. · Concept demo</div>
    <div class="hint">Scroll</div>
   </div>
   <div class="layer" id="red"></div>
-  <div class="layer sc" id="mangoes"><img data-src="mangoes" alt="Three raw green mangoes floating" loading="eager"></div>
-  <div class="layer sc" id="cubes"><img data-src="cubes" alt="Cut raw mango cubes" loading="eager"></div>
-  <div class="layer sc" id="spiced"><img data-src="spiced" alt="Mango cubes with spices and oil" loading="eager"></div>
-  <div class="layer sc" id="product"><img data-src="product" alt="Mango pickle jar with a fresh mango" loading="eager"></div>
+  <div class="layer sc" id="mangoes"><div class="box" data-pos="0.5,0.5" data-top="0.12"><img data-src="mangoes" alt="Three raw green mangoes floating"></div></div>
+  <div class="layer sc" id="cubes"><div class="box" data-pos="0.5,0.5" data-top="0.12"><img data-src="cubes" alt="Cut raw mango cubes"></div></div>
+  <div class="layer sc" id="spiced"><div class="box" data-pos="0.5,0.5" data-top="0.12"><img data-src="spiced" alt="Mango cubes with spices and oil"></div></div>
+  <div class="layer sc" id="product"><div class="box" data-pos="0.7,0.5" data-top="0.12">
+   <img data-src="pempty" alt="Empty glass jar"><img id="pfull" data-src="pfull" alt="Jar filled with mango pickle"><div id="spice"></div>
+  </div></div>
   <div class="steps" id="steps">
    <div class="ico"><b class="on">1</b><b>2</b><b>3</b></div>
    <div class="stp on"><h3>Picked green</h3><p>Firm, sour raw mangoes, chosen straight from the tree at first light.</p></div>
@@ -128,67 +134,93 @@ footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
    <div class="k">Our mango pickle · small batch</div>
    <h2>Raw green mangoes, cut by hand, spiced with chilli, salt and oil.</h2>
    <div class="sz" id="sz"><button type="button" data-p="149"><small>250 G</small>₹149</button><button type="button" data-p="299" class="on"><small>500 G</small>₹299</button><button type="button" data-p="549"><small>1 KG</small>₹549</button></div>
-   <div class="q"><span><button type="button" id="mn" aria-label="Less">−</button><b id="qt">1</b><button type="button" id="pl" aria-label="More">+</button></span><span class="tot" id="tot" style="background:none">₹299</span></div>
-   <div class="row"><button class="pill" type="button" id="ord" style="background:var(--cream);color:var(--red)!important">Order now</button></div>
+   <div class="q"><span class="c"><button type="button" id="mn" aria-label="Less">−</button><b id="qt">1</b><button type="button" id="pl" aria-label="More">+</button></span><span class="tot" id="tot">₹299</span></div>
+   <button class="pill" type="button" id="ord" style="background:var(--cream);color:var(--red)!important">Order now</button>
    <div class="toast" id="toast"></div>
   </div>
  </div>
 </div>
-
 <footer>
  <div class="fg">
-  <div><svg width="30" height="30" viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="#a3101a"/></svg><p>Small-batch mango pickle, made the slow way. Fictional brand for a website concept.</p><a class="pill" href="#" style="display:inline-block;width:auto">Order now</a></div>
+  <div><svg width="30" height="30" viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="#a3101a"/></svg><p>Small-batch mango pickle, made the slow way. Fictional brand for a website concept.</p><a class="pill" href="#">Order now</a></div>
   <div><h4>Shop</h4><a href="#">Classic</a><a href="#">Extra spicy</a><a href="#">Gift box</a></div>
   <div><h4>Company</h4><a href="#">Our process</a><a href="#">Farms</a><a href="#">Journal</a></div>
   <div><h4>Help</h4><a href="#">Shipping</a><a href="#">Contact</a><a href="#">FAQ</a></div>
  </div>
  <div class="cp"><span>© Khatta Aam Co. Demo only, nothing is sold.</span><span>Made with raw mangoes and patience.</span></div>
 </footer>
-
 <script>
-document.querySelectorAll('img[data-src]').forEach(i=>fetch('b-'+i.dataset.src+'.txt').then(r=>r.text()).then(t=>{i.src='data:image/jpeg;base64,'+t.trim()}));
-const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=clamp(x);return x*x*(3-2*x)};
-const seg=(p,a,b)=>ss((p-a)/(b-a));
-const hero=$('#hero'),red=$('#red'),M=$('#mangoes'),C=$('#cubes'),S=$('#spiced'),P=$('#product'),steps=$('#steps'),prod=$('#prod'),track=$('#track');
-window.addEventListener('load',()=>setTimeout(()=>hero.classList.add('in'),150));
-setTimeout(()=>hero.classList.add('in'),1800);
-const stp=[...document.querySelectorAll('.stp')],ico=[...document.querySelectorAll('.ico b')];
-let lastStep=-1;
-function frame(){
- const max=track.offsetHeight-innerHeight, y=scrollY, p=clamp((y-track.offsetTop)/max);
- // 0-.1 hero hold; .1-.2 wipe
- const w=seg(p,.07,.20);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=clamp(x);return x*x*(3-2*x)},seg=(p,a,b)=>ss((p-a)/(b-a));
+const COUNTS={'crate-empty':1,'crate-full':1,'mangoes':1,'cubes':1,'spiced':1,'pempty':1,'pfull':1,'mango':1};
+const load=async(n,mime)=>{const parts=await Promise.all([...Array(COUNTS[n]).keys()].map(i=>fetch(`b-${n}-${i}.txt`).then(r=>r.text())));return `data:${mime};base64,`+parts.map(s=>s.trim()).join('')};
+const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(src);i.src=src});
+// falling mangoes
+const MG=[[.36,.43,-40,12,.0],[.46,.40,25,-20,.25],[.56,.43,-10,30,.5],[.41,.46,60,-5,.75],[.52,.45,-60,20,1.0],[.62,.42,35,-30,1.25],[.33,.45,10,40,1.5],[.58,.46,-25,-10,1.7]];
+$('#mgs').innerHTML=MG.map(([x,y,r0,r1,w])=>`<img class="mg" alt="" style="--x:${x*100}%;--y:${y*100}%;--r0:${r0}deg;--r1:${r1+20}deg;--w:${w}s;--d:.85s">`).join('');
+// spice particles
+const cols=['#c21a1a','#e0541f','#f2b134','#7a9a2a','#8f0c14'];
+$('#spice').innerHTML=Array.from({length:26},(_,i)=>{const dx=(Math.random()-.5)*10;return `<i style="left:${50+Math.random()*7}%;--c:${cols[i%5]};--d:${(Math.random()*1.1).toFixed(2)}s;--dx:${dx.toFixed(1)}%;--h:${(40+Math.random()*10).toFixed(0)}vh"></i>`}).join('');
+// fit boxes
+function fit(){
+ const vw=innerWidth,vh=innerHeight,mob=vw<760;
+ $$('.box').forEach(b=>{
+  const [px,py]=b.dataset.pos.split(',').map(Number),tp=+b.dataset.top;
+  let W,H,L,T;
+  if(mob){H=vh*(b.parentElement.id==='hero'?.58:.54);W=H*16/9;L=(vw-W)*px;T=vh*tp}
+  else{W=Math.max(vw,vh*16/9);H=W*9/16;L=(vw-W)*.5;T=(vh-H)*(b.parentElement.id==='hero'?.7:.5)}
+  Object.assign(b.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});
+ });
+}
+addEventListener('resize',()=>{fit();target=pos()});fit();
+// load assets
+(async()=>{
+ const need=['crate-empty','mango'];
+ const [ce,mg]=await Promise.all([load('crate-empty','image/jpeg'),load('mango','image/webp')]);
+ await Promise.all([imgReady(ce),imgReady(mg)]);
+ $$('#hero [data-src="crate-empty"]')[0].src=ce;$('#hero [data-src="crate-empty"]').classList.add('ok');
+ $$('.mg').forEach(m=>m.src=mg);
+ $('#load').classList.add('off');
+ const jobs={'crate-full':'image/jpeg','mangoes':'image/jpeg','cubes':'image/jpeg','spiced':'image/jpeg','pempty':'image/jpeg','pfull':'image/jpeg'};
+ const full=load('crate-full','image/jpeg').then(s=>imgReady(s).then(()=>{const i=$('#hero [data-src="crate-full"]');i.src=s;i.classList.add('ok')}));
+ setTimeout(()=>$('#hero').classList.add('drop'),250);
+ await full;
+ setTimeout(()=>$('#hero').classList.add('done'),250+1700+850);
+ for(const n of ['mangoes','cubes','spiced','pempty','pfull']){const s=await load(n,'image/jpeg');await imgReady(s);const i=document.querySelector(`[data-src="${n}"]`);i.src=s;i.classList.add('ok')}
+})();
+// scroll
+const hero=$('#hero'),red=$('#red'),M=$('#mangoes'),C=$('#cubes'),S=$('#spiced'),P=$('#product'),steps=$('#steps'),prod=$('#prod'),track=$('#track'),stage=$('#stage'),pfull=$('#pfull'),spice=$('#spice');
+const stp=$$('.stp'),ico=$$('.ico b');let lastStep=-1;
+const pos=()=>{const max=track.offsetHeight-innerHeight;return clamp((scrollY-track.offsetTop)/max)};
+let cur=pos(),target=cur;
+function render(p){
+ const max=track.offsetHeight-innerHeight,w=seg(p,.07,.20);
  red.style.transform=`translateY(${(1-w)*100}%)`;
- hero.style.transform=`translateY(${-w*38}%) scale(${1+w*.06})`;
- hero.style.opacity=1-seg(p,.17,.22);
- // scenes
- const m=seg(p,.17,.25)*(1-seg(p,.38,.46));
- const c=seg(p,.38,.46)*(1-seg(p,.58,.66));
- const s=seg(p,.58,.66)*(1-seg(p,.76,.84));
- const pr=seg(p,.76,.84);
- const set=(el,o,zoom)=>{el.style.opacity=o;el.style.transform=`translateY(${(1-o)*4}%) scale(${1+(1-o)*.05+zoom})`};
+ hero.style.transform=`translateY(${-w*38}%) scale(${1+w*.06})`;hero.style.opacity=1-seg(p,.17,.22);
+ const m=seg(p,.17,.25)*(1-seg(p,.38,.46)),c=seg(p,.38,.46)*(1-seg(p,.58,.66)),s=seg(p,.58,.66)*(1-seg(p,.74,.8)),pr=seg(p,.74,.8);
+ const set=(el,o,z)=>{el.style.opacity=o;el.style.transform=`translateY(${(1-o)*4}%) scale(${1+(1-o)*.05+z})`};
  set(M,m,p*.04);set(C,c,p*.03);set(S,s,p*.03);set(P,pr,0);
  M.style.transform+=` rotate(${(p-.3)*3}deg)`;
- const showSteps=seg(p,.2,.26)*(1-seg(p,.74,.8));
- steps.style.opacity=showSteps;
+ steps.style.opacity=seg(p,.2,.26)*(1-seg(p,.72,.77));
  prod.style.opacity=pr;prod.style.pointerEvents=pr>.7?'auto':'none';
+ // jar fill .78 -> .92
+ const f=seg(p,.78,.93);pfull.style.clipPath=`inset(${86-f*58}% 0 0 0)`;
+ spice.style.opacity=(f>0.02&&f<.98)?1:0;
  const idx=p<.38?0:p<.58?1:2;
  if(idx!==lastStep){lastStep=idx;stp.forEach((e,i)=>e.classList.toggle('on',i===idx));ico.forEach((e,i)=>e.classList.toggle('on',i===idx))}
- document.body.classList.toggle('dark',p>.2&&p<.97);
- // dark nav ends when footer cream scrolls in
- const past=(y-track.offsetTop)-max; if(past>0){document.body.classList.remove('dark')}
+ const past=(scrollY-track.offsetTop)-max;
+ document.body.classList.toggle('dark',p>.2&&past<-innerHeight*.3);
  stage.style.background=p>.1?'#8f0c14':'';
 }
-const stage=$('#stage');
-addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();
-// product
+function loop(){target=pos();cur+=(target-cur)*.14;if(Math.abs(target-cur)<.0003)cur=target;render(cur);requestAnimationFrame(loop)}
+loop();
+// product ui
 let price=299,qty=1;const upd=()=>$('#tot').textContent='₹'+price*qty;
-document.querySelectorAll('#sz button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sz button').forEach(x=>x.classList.remove('on'));b.classList.add('on');price=+b.dataset.p;upd()});
+$$('#sz button').forEach(b=>b.onclick=()=>{$$('#sz button').forEach(x=>x.classList.remove('on'));b.classList.add('on');price=+b.dataset.p;upd()});
 $('#mn').onclick=()=>{qty=Math.max(1,qty-1);$('#qt').textContent=qty;upd()};
 $('#pl').onclick=()=>{qty=Math.min(9,qty+1);$('#qt').textContent=qty;upd()};
-$('#ord').onclick=()=>{$('#toast').textContent=`Demo only: ${qty} × jar, ₹${price*qty}. Nothing was ordered.`};
-$('#navOrder').onclick=e=>{e.preventDefault();scrollTo({top:track.offsetTop+(track.offsetHeight-innerHeight)*.9,behavior:'smooth'})};
-document.querySelectorAll('footer a,.lg').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+$('#ord').onclick=()=>{$('#toast').textContent=`Demo only: ${qty} jar, ₹${price*qty}. Nothing was ordered.`};
+$('#navOrder').onclick=e=>{e.preventDefault();scrollTo({top:track.offsetTop+(track.offsetHeight-innerHeight)*.95,behavior:'smooth'})};
+$$('footer a,.lg').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 </script>
 </body>
 </html>
