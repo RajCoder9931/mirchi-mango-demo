@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirchi & Mango | Slow-sun mango pickle</title>
+<meta name="description" content="Demo concept: an interactive scroll-story site for a fictional mango pickle brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0606;--red:#e0211f;--red2:#ff4a3d;--cream:#f6e7d0;--gold:#f2b134;--muted:#b9a58f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+a{color:inherit}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;z-index:50;background:linear-gradient(#0a0606ee,#0a060600)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces;font-weight:800;font-size:18px;text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--red);font-style:normal;color:#fff;font-size:20px;box-shadow:0 0 24px #e0211f88}
+nav a.btn{font-size:14px}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:.25s;box-shadow:0 8px 30px #e0211f55}
+.btn:hover{transform:translateY(-2px) scale(1.03);background:var(--red2)}
+.btn.ghost{background:transparent;border:1.5px solid #f6e7d055;box-shadow:none}
+/* hero */
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:110px 6vw 60px;overflow:hidden}
+.glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,#e0211f77,#e0211f00 65%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.18);opacity:.7}}
+.bigM{font-family:Fraunces;font-weight:800;font-size:min(62vw,52vh);line-height:.8;color:var(--red);position:absolute;opacity:.16;top:50%;left:50%;transform:translate(-50%,-50%) translateY(calc(var(--s,0)*-120px));user-select:none}
+.hero .in{position:relative;z-index:2;max-width:880px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold);margin-bottom:22px}
+h1{font-size:clamp(44px,9vw,116px);line-height:.95;font-weight:800;letter-spacing:-.03em}
+h1 em{color:var(--red2);font-weight:500}
+.hero p.sub{margin:26px auto 34px;max-width:520px;color:var(--muted);font-size:clamp(16px,2.4vw,19px);line-height:1.6}
+.hero .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scrollhint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;z-index:2}
+.scrollhint:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--red2),transparent);animation:drop 1.6s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.mg{display:block}.fl{position:absolute;font-size:clamp(34px,6vw,70px);filter:drop-shadow(0 10px 20px #000);animation:fl 7s ease-in-out infinite;z-index:1}
+@keyframes fl{50%{transform:translateY(-22px) rotate(12deg)}}
+/* sticky jar story */
+.story{height:480vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:0 6vw;overflow:hidden}
+.jarwrap{display:grid;place-items:center;position:relative}
+.jar{width:min(46vw,380px);transform:rotate(calc(var(--p,0)*28deg - 14deg)) scale(calc(.85 + var(--p,0)*.25));filter:drop-shadow(0 40px 60px #e0211f55);transition:transform .15s linear}
+.texts{position:relative;height:70vh}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(40px);transition:.6s cubic-bezier(.2,.8,.2,1)}
+.step.on{opacity:1;transform:none}
+.step .n{font-family:Fraunces;font-size:14px;color:var(--gold);letter-spacing:.2em;margin-bottom:14px}
+.step h2{font-size:clamp(34px,5vw,64px);line-height:1;margin-bottom:18px;letter-spacing:-.02em}
+.step h2 em{color:var(--red2)}
+.step p{color:var(--muted);line-height:1.7;max-width:460px;font-size:17px}
+.dots{position:absolute;right:3vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+.dots b{width:8px;height:8px;border-radius:50%;background:#f6e7d033;transition:.3s}
+.dots b.on{background:var(--red2);transform:scale(1.5)}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid #f6e7d022;padding:22px 0;background:#120808}
+.marq div{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:mq 28s linear infinite;font-family:Fraunces;font-size:clamp(28px,5vw,52px);font-weight:800}
+.marq span:nth-child(even){color:var(--red);}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* flavours */
+section.pad{padding:12vh 6vw}
+.head{max-width:700px;margin-bottom:6vh}
+.head h2{font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-.02em}
+.head h2 em{color:var(--red2)}
+.head p{color:var(--muted);margin-top:16px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,#1c0b0b,#120707);border:1px solid #f6e7d01c;border-radius:24px;padding:28px;position:relative;overflow:hidden;transition:.35s;cursor:pointer}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--red)}
+.card .heat{display:flex;gap:4px;margin:14px 0}
+.card .heat i{width:22px;height:6px;border-radius:9px;background:#f6e7d022}
+.card .heat i.on{background:var(--red2)}
+.card h3{font-size:26px}
+.card p{color:var(--muted);font-size:15px;line-height:1.6}
+.card .price{margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-family:Fraunces;font-size:22px}
+.card .em{font-size:44px}
+.card button{background:var(--cream);color:#1a0808;border:0;border-radius:99px;padding:9px 18px;font-weight:600;cursor:pointer;font-size:13px}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+/* sun timeline */
+.sun{background:radial-gradient(ellipse at 50% 120%,#e0211f55,transparent 60%),#0d0606;text-align:center}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px;margin-top:6vh}
+.nums b{font-family:Fraunces;font-size:clamp(48px,8vw,92px);color:var(--red2);display:block;line-height:1}
+.nums span{color:var(--muted);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+/* order */
+.order{text-align:center;position:relative;overflow:hidden}
+.order h2{font-size:clamp(40px,8vw,100px);line-height:.95;letter-spacing:-.03em;margin-bottom:26px}
+.order h2 em{color:var(--red2)}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+input{padding:15px 22px;border-radius:99px;border:1.5px solid #f6e7d033;background:#150909;color:var(--cream);font-size:15px;min-width:min(320px,100%)}
+input:focus{outline:2px solid var(--red2)}
+.msg{margin-top:16px;color:var(--gold);min-height:22px}
+footer{padding:40px 6vw;border-top:1px solid #f6e7d022;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){
+ .stick{grid-template-columns:1fr;grid-template-rows:42% 58%;padding:70px 6vw 0;gap:0}
+ .jar{width:min(52vw,230px)}
+ .texts{height:auto;min-height:40vh}
+ .step{justify-content:flex-start}
+ .step p{font-size:15px}
+ .dots{right:10px}
+ nav a.btn{padding:9px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<nav><a class="logo" href="#top"><i>M</i> Mirchi &amp; Mango</a><a class="btn" href="#order">Get a jar</a></nav>
+
+<header class="hero" id="top">
+ <div class="glow"></div>
+ <div class="bigM" id="bigM">M</div>
+ <span class="fl" style="left:8%;top:22%"><svg class="mg" viewBox="0 0 64 64" width="1em" height="1em"><path d="M34 6c8 0 24 10 24 30S44 60 28 58 4 44 8 28 22 6 34 6z" fill="#f2b134"/><path d="M34 6c8 0 24 10 24 30S44 60 28 58c14-2 22-16 20-30C46 16 40 8 34 6z" fill="#e0541f" opacity=".75"/><path d="M34 6c-2-4 2-6 8-4-2 4-4 6-8 4z" fill="#3c8a2e"/></svg></span>
+ <span class="fl" style="right:9%;top:30%;animation-delay:-2s">🌶️</span>
+ <span class="fl" style="left:14%;bottom:20%;animation-delay:-4s">🌶️</span>
+ <span class="fl" style="right:15%;bottom:18%;animation-delay:-1s"><svg class="mg" viewBox="0 0 64 64" width="1em" height="1em"><path d="M34 6c8 0 24 10 24 30S44 60 28 58 4 44 8 28 22 6 34 6z" fill="#f2b134"/><path d="M34 6c8 0 24 10 24 30S44 60 28 58c14-2 22-16 20-30C46 16 40 8 34 6z" fill="#e0541f" opacity=".75"/><path d="M34 6c-2-4 2-6 8-4-2 4-4 6-8 4z" fill="#3c8a2e"/></svg></span>
+ <div class="in">
+  <div class="eyebrow">Small batch · Sun-cured · Since monsoon '98</div>
+  <h1>The pickle that<br>makes you <em>pause.</em></h1>
+  <p class="sub">Raw mangoes, mustard oil and forty days of sun. Scroll to see how one jar gets made.</p>
+  <div class="row"><a class="btn" href="#story">Start the story</a><a class="btn ghost" href="#flavours">See flavours</a></div>
+ </div>
+ <div class="scrollhint">Scroll</div>
+</header>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section class="story" id="story">
+ <div class="stick" id="stick">
+  <div class="jarwrap">
+   <svg class="jar" id="jar" viewBox="0 0 200 280" aria-label="Pickle jar">
+    <defs>
+     <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7d0f10"/><stop offset=".5" stop-color="#e0211f"/><stop offset="1" stop-color="#6b0b0c"/></linearGradient>
+     <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".05"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".03"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient>
+     <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#d89a1c"/><stop offset=".5" stop-color="#f7d070"/><stop offset="1" stop-color="#b87a10"/></linearGradient>
+    </defs>
+    <rect x="62" y="14" width="76" height="30" rx="6" fill="#1b0b0b" stroke="#f6e7d044"/>
+    <rect x="66" y="40" width="68" height="16" rx="3" fill="#2a1010"/>
+    <path d="M42 62 Q42 54 60 54 H140 Q158 54 158 62 V250 Q158 268 138 268 H62 Q42 268 42 250Z" fill="url(#g1)" stroke="#ffffff22"/>
+    <g id="pieces" fill="#f2b134"><ellipse cx="80" cy="110" rx="16" ry="9" transform="rotate(-24 80 110)"/><ellipse cx="124" cy="140" rx="17" ry="9" transform="rotate(20 124 140)"/><ellipse cx="86" cy="180" rx="15" ry="8" transform="rotate(14 86 180)"/><ellipse cx="122" cy="222" rx="16" ry="9" transform="rotate(-18 122 222)"/><ellipse cx="78" cy="238" rx="12" ry="7" transform="rotate(30 78 238)"/></g>
+    <rect x="62" y="124" width="76" height="104" rx="10" fill="#1b0b0bdd"/>
+    <text x="100" y="168" text-anchor="middle" fill="#f6e7d0" font-family="Fraunces,serif" font-weight="800" font-size="40">M</text>
+    <text x="100" y="188" text-anchor="middle" fill="#f2b134" font-family="Inter,sans-serif" font-size="7.5" letter-spacing="2">MIRCHI &amp; MANGO</text>
+    <text x="100" y="206" text-anchor="middle" fill="#f6e7d0aa" font-family="Inter,sans-serif" font-size="6" letter-spacing="1.5">RAW MANGO PICKLE</text>
+    <path d="M42 62 Q42 54 60 54 H140 Q158 54 158 62 V250 Q158 268 138 268 H62 Q42 268 42 250Z" fill="url(#g2)"/>
+   </svg>
+  </div>
+  <div class="texts" id="texts">
+   <div class="step on"><div class="n">01 · THE HARVEST</div><h2>Picked <em>hard</em> and green.</h2><p>We take only raw, sour Totapuri mangoes at dawn, the week the first rain hits. Firm flesh, sharp bite, no bruises.</p></div>
+   <div class="step"><div class="n">02 · THE MASALA</div><h2>Ground by hand, <em>never</em> by haste.</h2><p>Mustard, fenugreek, fennel, kalonji and Kashmiri chilli, stone-ground in small lots so the oils stay alive.</p></div>
+   <div class="step"><div class="n">03 · THE SUN</div><h2>Forty days on the <em>terrace.</em></h2><p>Jars sit under open sun and are turned each morning. The fruit softens and the masala sinks in. No shortcuts.</p></div>
+   <div class="step"><div class="n">04 · THE JAR</div><h2>Sealed in <em>mustard oil.</em></h2><p>Cold-pressed oil on top, a hand-stamped lid, and a jar that tastes better every month you wait.</p></div>
+  </div>
+  <div class="dots" id="dots"><b class="on"></b><b></b><b></b><b></b></div>
+ </div>
+</section>
+
+<section class="pad" id="flavours">
+ <div class="head rv"><h2>Pick your <em>heat.</em></h2><p>Three recipes. Tap a card to add a jar to your wishlist.</p></div>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section class="pad sun">
+ <div class="head rv" style="margin:0 auto"><h2>Slow on <em>purpose.</em></h2><p>Fast pickles use vinegar. Ours use time.</p></div>
+ <div class="nums rv" id="nums">
+  <div><b data-n="40">0</b><span>days in the sun</span></div>
+  <div><b data-n="9">0</b><span>whole spices</span></div>
+  <div><b data-n="0">0</b><span>preservatives</span></div>
+  <div><b data-n="26">0</b><span>years of the recipe</span></div>
+ </div>
+</section>
+
+<section class="pad order" id="order">
+ <h2 class="rv">Your next meal<br>needs a <em>jar.</em></h2>
+ <p class="rv" style="color:var(--muted)">Drop your email for the next batch. Demo form: nothing is stored or sent.</p>
+ <form id="f"><input type="email" id="em" placeholder="you@email.com" required aria-label="Email"><button class="btn" type="submit">Notify me</button></form>
+ <div class="msg" id="msg"></div>
+</section>
+<footer><span>© Mirchi &amp; Mango. Fictional brand, concept demo.</span><span>Made with love and too much chilli.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// marquee
+$('#mq').innerHTML=Array(2).fill(['Raw Mango','Mustard Oil','Kashmiri Chilli','Fenugreek','Sun-Cured','Small Batch'].map(t=>`<span>${t}</span><span>✺</span>`).join('')).join('');
+// flavours
+const F=[{e:`<svg class="mg" viewBox="0 0 64 64" width="1em" height="1em"><path d="M34 6c8 0 24 10 24 30S44 60 28 58 4 44 8 28 22 6 34 6z" fill="#f2b134"/><path d="M34 6c8 0 24 10 24 30S44 60 28 58c14-2 22-16 20-30C46 16 40 8 34 6z" fill="#e0541f" opacity=".75"/><path d="M34 6c-2-4 2-6 8-4-2 4-4 6-8 4z" fill="#3c8a2e"/></svg>`,n:'Classic Khatta',h:2,d:'Tangy, mustard-forward, the one you grew up with.',p:249},{e:'🌶️',n:'Aag Wala',h:5,d:'Double chilli and black pepper. Handle with water nearby.',p:279},{e:'🍯',n:'Meetha Aam',h:1,d:'Jaggery-sweet mango with fennel and a little kick.',p:269}];
+$('#cards').innerHTML=F.map((f,i)=>`<div class="card rv" data-i="${i}" style="transition-delay:${i*.12}s"><div class="em">${f.e}</div><h3>${f.n}</h3><div class="heat">${[1,2,3,4,5].map(x=>`<i class="${x<=f.h?'on':''}"></i>`).join('')}</div><p>${f.d}</p><div class="price"><span>₹${f.p}</span><button type="button">Add</button></div></div>`).join('');
+$$('.card button').forEach(b=>b.onclick=e=>{e.stopPropagation();const on=b.dataset.on!=='1';b.dataset.on=on?'1':'0';b.textContent=on?'Added ✓':'Add';b.style.background=on?'#e0211f':'';b.style.color=on?'#fff':''});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.id==='nums')count()}}),{threshold:.2});
+$$('.rv').forEach(el=>io.observe(el));
+let counted=false;function count(){if(counted)return;counted=true;$$('#nums b').forEach(b=>{const t=+b.dataset.n,s=performance.now();(function f(n){const k=Math.min(1,(n-s)/1400);b.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)})}
+// scroll
+const steps=$$('.step'),dots=$$('#dots b'),story=$('#story');
+function onScroll(){
+ const h=document.documentElement,sc=h.scrollTop/(h.scrollHeight-innerHeight);$('#bar').style.width=sc*100+'%';
+ document.documentElement.style.setProperty('--s',Math.min(1,scrollY/innerHeight));
+ $('#bigM').style.setProperty('--s',Math.min(1,scrollY/innerHeight));
+ const r=story.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+ $('#jar').style.setProperty('--p',p);
+ const idx=Math.min(steps.length-1,Math.floor(p*steps.length));
+ steps.forEach((s,i)=>s.classList.toggle('on',i===idx));dots.forEach((d,i)=>d.classList.toggle('on',i===idx));
+ $$('#pieces ellipse').forEach((e,i)=>e.style.transform=`translateY(${Math.sin(p*6+i)*5}px)`);
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+$('#f').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Thanks! This is a demo, so nothing was saved. Your jar is imaginary, but the craving is real.'};
+</script>
+</body>
+</html>
