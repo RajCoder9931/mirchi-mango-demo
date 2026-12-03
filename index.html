@@ -26,36 +26,39 @@ nav a{color:inherit;text-decoration:none}
 .pill{background:var(--red);color:#fff!important;padding:11px 20px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:0;cursor:pointer;transition:.25s;box-shadow:0 6px 20px #0003;display:inline-block;text-decoration:none}
 .pill:hover{transform:translateY(-2px);background:#c3121e}
 body.dark nav .pill{background:var(--cream);color:var(--red)!important}
-.track{height:720vh;position:relative}
+.track{height:1000vh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--cream)}
 .layer{position:absolute;inset:0;will-change:transform,opacity}
 .box{position:absolute;left:0;top:0;width:100%;height:100%}
-.box>img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
-.box>img.ok{opacity:1}
 #red{background:radial-gradient(ellipse at 50% 40%,#b0111b,#7d0910 85%);transform:translateY(100%)}
 .sc{opacity:0}
 /* hero */
-#hero .full{transition:opacity .7s}
-#hero .full.ok{opacity:0}
-#hero.done .full.ok{opacity:1}
-#rim{position:absolute;inset:0;width:100%;height:100%;z-index:3;clip-path:inset(54.2% 0 0 0);opacity:0;pointer-events:none}
-#hero.drop #rim{opacity:1}
-#hero.done #rim{opacity:0;transition:opacity .5s}
-.mg{position:absolute;width:8.5%;top:-30%;left:var(--x);opacity:0;transform:translate(-50%,-50%) rotate(var(--r0));z-index:2;filter:drop-shadow(0 12px 10px #0003);pointer-events:none}
-#hero.drop .mg{animation:fall var(--d) var(--w) cubic-bezier(.55,0,.85,.45) forwards}
-#hero.done .mg{opacity:0!important;animation:none;transition:opacity .6s}
-@keyframes fall{0%{top:-25%;opacity:1;transform:translate(-50%,-50%) rotate(var(--r0))}80%{top:calc(var(--y) + 2%);opacity:1;transform:translate(-50%,-50%) rotate(var(--r1))}90%{top:calc(var(--y) - 2%);opacity:1}100%{top:var(--y);opacity:1;transform:translate(-50%,-50%) rotate(var(--r1))}}
-.title{position:absolute;z-index:4;left:0;right:0;top:9vh;text-align:center;font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,12.5vw,190px);line-height:1;color:var(--red);letter-spacing:-.035em;opacity:0;transform:translateY(40px) scale(.96);transition:1.1s cubic-bezier(.2,.8,.2,1);z-index:3;white-space:nowrap;pointer-events:none}
+.hc{position:absolute;left:26%;top:22%;width:48%;height:62%;display:block;opacity:0}
+.hc.ok{opacity:1}
+#hfull{z-index:2;clip-path:inset(52% 0 0 0)}
+#hrim{z-index:4;clip-path:inset(52% 0 0 0)}
+#hempty{z-index:1}
+#hbox{transform-origin:50% 62%;will-change:transform,filter}
+#mgs{position:absolute;inset:0;z-index:3;pointer-events:none}
+#mgs img{position:absolute;width:8.5%;opacity:0;transform:translate(-50%,-50%);pointer-events:none;will-change:transform,opacity}
+.title{position:absolute;z-index:0;left:0;right:0;top:9vh;text-align:center;font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,12.5vw,190px);line-height:1;color:var(--red);letter-spacing:-.035em;opacity:0;white-space:nowrap;pointer-events:none}
 .title i{font-weight:900}
-#hero.done .title{opacity:1;transform:none}
-.small{position:absolute;bottom:4vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);z-index:3;opacity:0;transition:opacity 1s .4s}
+.small{position:absolute;bottom:4vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);z-index:3;opacity:0}
 .small.l{left:4vw;max-width:210px;line-height:1.7;letter-spacing:.06em;text-transform:none;font-size:12px;color:#5a2a2a}
 .small.r{right:4vw;display:flex;gap:8px;align-items:center}
-.hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);opacity:0;transition:opacity 1s .6s}
-#hero.done .small,#hero.done .hint{opacity:.9}
+.hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);opacity:0}
 .hint:after{content:"";display:block;width:1px;height:26px;margin:8px auto 0;background:var(--red);animation:dr 1.6s infinite}
 @keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-/* steps */
+nav{opacity:0}
+cv{display:none}
+canvas.cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+canvas#cvB{top:-40%;height:140%}
+.box>img.s{opacity:0;transition:none}
+#sprites{position:absolute;inset:0;z-index:7;pointer-events:none}
+#sprites img{position:absolute;width:10.5%;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 14px 12px #0004)}
+#lid{position:absolute;left:42.46%;top:23.49%;width:21%;height:auto;opacity:0;z-index:5;transition:none!important}
+#pfull{clip-path:inset(86% 37.5% 17% 43.5%);transition:none!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.box>img.m{position:absolute;inset:0;width:100%;height:100%;display:block}
 .steps{position:absolute;left:6vw;top:50%;transform:translateY(-50%);z-index:12;color:#f4eee1;opacity:0;pointer-events:none;width:min(300px,80vw)}
 .ico{display:flex;gap:12px;margin-bottom:18px}
 .ico b{width:30px;height:30px;border-radius:50%;border:1.5px solid #f4eee155;display:grid;place-items:center;font-size:13px;transition:.4s;color:#f4eee1aa}
@@ -65,10 +68,6 @@ body.dark nav .pill{background:var(--cream);color:var(--red)!important}
 .stp h3{font-family:Fraunces,serif;font-size:22px;margin-bottom:8px}
 .stp p{font-size:13px;line-height:1.7;color:#f4eee1cc}
 /* product */
-#pfull{clip-path:inset(86% 0 0 0);transition:none!important}
-#spice{position:absolute;inset:0;pointer-events:none;opacity:0}
-#spice i{position:absolute;top:24%;width:.9%;aspect-ratio:1;border-radius:50%;background:var(--c);animation:sp 1.1s var(--d) infinite linear;opacity:0}
-@keyframes sp{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:1;transform:translate(var(--dx),var(--h))}}
 .prod{position:absolute;left:6vw;top:50%;transform:translateY(-50%);z-index:12;color:#f4eee1;width:min(340px,88vw);opacity:0;pointer-events:none}
 .prod .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f4eee1aa;margin-bottom:12px}
 .prod h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,3.2vw,38px);line-height:1.12;margin-bottom:22px}
@@ -91,7 +90,7 @@ footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
  nav ul{display:none}
  .title{top:11vh;font-size:clamp(46px,17vw,120px);line-height:.95;white-space:normal;padding:0 4vw}
  .small.l,.small.r{display:none}
- .box>img{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+ .box>img.m{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
  .hint{bottom:2.5vh}
  .steps{left:6vw;top:auto;bottom:21vh;transform:none;width:88vw}
  .stp{top:48px}
@@ -113,22 +112,25 @@ footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
 </nav>
 <div class="track" id="track">
  <div class="stage" id="stage">
-  <div class="layer" id="hero"><div class="box" data-pos="0.5,0.62" data-top="0.34">
-   <img data-src="crate-empty" alt="Empty red crate"><img class="full" data-src="crate-full" alt="Red crate full of raw green mangoes"><img id="rim" data-src="crate-empty" alt="">
-   <div id="mgs"></div>
-  </div>
-   <div class="title">Mango <i>Pickle</i></div>
-   <div class="small l">Raw green mangoes, picked at dawn and packed by hand in small batches.</div>
-   <div class="small r"><svg width="14" height="14" viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="#a3101a"/></svg> Khatta Aam Co. · Concept demo</div>
-   <div class="hint">Scroll</div>
+  <div class="layer" id="hero">
+   <div class="title" id="title">Mango <i>Pickle</i></div>
+   <div class="box" id="hbox" data-pos="0.5,0.62" data-top="0.34">
+    <img class="hc" id="hempty" alt="Empty red crate"><img class="hc" id="hfull" alt="Red crate full of raw green mangoes"><div id="mgs"></div><img class="hc" id="hrim" alt="">
+   </div>
+   <div class="small l" id="sl">Raw green mangoes, picked at dawn and packed by hand in small batches.</div>
+   <div class="small r" id="sr"><svg width="14" height="14" viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="#a3101a"/></svg> Khatta Aam Co. · Concept demo</div>
+   <div class="hint" id="hint">Scroll</div>
   </div>
   <div class="layer" id="red"></div>
-  <div class="layer sc" id="mangoes"><div class="box" data-pos="0.5,0.5" data-top="0.12"><img data-src="mangoes" alt="Three raw green mangoes floating"></div></div>
-  <div class="layer sc" id="cubes"><div class="box" data-pos="0.5,0.5" data-top="0.12"><img data-src="cubes" alt="Cut raw mango cubes"></div></div>
-  <div class="layer sc" id="spiced"><div class="box" data-pos="0.5,0.5" data-top="0.12"><img data-src="spiced" alt="Mango cubes with spices and oil"></div></div>
-  <div class="layer sc" id="product"><div class="box" data-pos="0.7,0.5" data-top="0.12">
-   <img data-src="pempty" alt="Empty glass jar"><img id="pfull" data-src="pfull" alt="Jar filled with mango pickle"><div id="spice"></div>
+  <div class="layer sc" id="world"><div class="box" id="wbox" data-pos="0.5,0.5" data-top="0.12">
+   <img class="m s" id="i-mangoes" alt="Three raw green mangoes floating"><img class="m s" id="i-cut" alt="Mangoes cut with a knife"><img class="m s" id="i-burst" alt="Mango cubes flying"><img class="m s" id="i-cubes" alt="Cut raw mango cubes"><img class="m s" id="i-spiced" alt="Mango cubes with spices and oil">
+   <canvas class="cv" id="cvA"></canvas>
   </div></div>
+  <div class="layer sc" id="product"><div class="box" id="pbox" data-pos="0.7,0.5" data-top="0.12">
+   <img class="m s" id="i-jare" alt="Empty glass jar"><img class="m s" id="pfull" alt="Jar filled with mango pickle"><img id="lid" alt="Jar lid">
+   <canvas class="cv" id="cvB"></canvas>
+  </div></div>
+  <div id="sprites"></div>
   <div class="steps" id="steps">
    <div class="ico"><b class="on">1</b><b>2</b><b>3</b></div>
    <div class="stp on"><h3>Picked green</h3><p>Firm, sour raw mangoes, chosen straight from the tree at first light.</p></div>
@@ -145,6 +147,7 @@ footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
   </div>
  </div>
 </div>
+<div id="plateW"><img id="plate" alt="Rice, dal and mango pickle" style="display:block;width:100%;max-height:70vh;object-fit:cover;opacity:0;transition:opacity .8s"></div>
 <footer>
  <div class="fg">
   <div><svg width="30" height="30" viewBox="0 0 64 64"><path d="M34 8c8 0 22 10 22 28S44 58 28 56 6 44 10 28 24 8 34 8z" fill="#a3101a"/></svg><p>Small-batch mango pickle, made the slow way. Fictional brand for a website concept.</p><a class="pill" href="#">Order now</a></div>
@@ -155,69 +158,197 @@ footer{background:var(--cream);padding:9vh 6vw 5vh;position:relative}
  <div class="cp"><span>© Khatta Aam Co. Demo only, nothing is sold.</span><span>Made with raw mangoes and patience.</span></div>
 </footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=clamp(x);return x*x*(3-2*x)},seg=(p,a,b)=>ss((p-a)/(b-a));
-const load=async(n,mime)=>{const t=(await fetch(`b4-${n}.txt`).then(r=>r.text())).trim();const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:mime}))};
-const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(src);i.src=src});
-// falling mangoes
-const MG=[[.40,.50,-40,12,.0],[.50,.46,25,-20,.2],[.58,.50,-10,30,.4],[.45,.52,60,-5,.6],[.54,.44,-60,20,.8],[.62,.52,35,-30,1.0],[.37,.53,10,40,1.2],[.50,.50,-25,-10,1.4],[.57,.46,15,25,1.55]];
-$('#mgs').innerHTML=MG.map(([x,y,r0,r1,w])=>`<img class="mg" alt="" style="--x:${x*100}%;--y:${y*100}%;--r0:${r0}deg;--r1:${r1+20}deg;--w:${w}s;--d:.7s">`).join('');
-// spice particles
-const cols=['#c21a1a','#e0541f','#f2b134','#7a9a2a','#8f0c14'];
-$('#spice').innerHTML=Array.from({length:26},(_,i)=>{const dx=(Math.random()-.5)*10;return `<i style="left:${50+Math.random()*7}%;--c:${cols[i%5]};--d:${(Math.random()*1.1).toFixed(2)}s;--dx:${dx.toFixed(1)}%;--h:${(40+Math.random()*10).toFixed(0)}vh"></i>`}).join('');
-// fit boxes
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=clamp(x);return x*x*(3-2*x)},seg=(p,a,b)=>ss((p-a)/(b-a)),lin=(p,a,b)=>clamp((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const load=async n=>{const t=(await fetch(`b5-${n}.txt`).then(r=>r.text())).trim();const bin=atob(t),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'image/webp'}))};
+const setImg=(el,src)=>new Promise(r=>{el.onload=()=>{el.classList.add('ok');el.dataset.ok=1;r()};el.onerror=r;el.src=src});
+const imgOk=el=>el&&el.dataset.ok;
+// ---------- hero mangoes
+const N=14,TRAIL=[0,.035,.07];
+const MG=[];for(let i=0;i<N;i++){const x=.40+rnd(i,1)*.22,y=.50-(i/N)*.12-rnd(i,2)*.02;MG.push({x,y:Math.max(.36,y),r0:(rnd(i,3)-.5)*160,r1:(rnd(i,4)-.5)*60,t:2.1+i*.19,els:[]})}
+$('#mgs').innerHTML=MG.map((m,i)=>TRAIL.map(()=>'<img alt="">').join('')).join('');
+{const im=$$('#mgs img');MG.forEach((m,i)=>m.els=im.slice(i*3,i*3+3))}
+let mangoSrc=null;
+const D=.55;
+function heroAt(t){
+ // zoom intro
+ const k=clamp(t/2),e=1-Math.pow(1-k,3);
+ const hb=$('#hbox');
+ hb.style.transform=`scale(${3.4-2.4*e}) rotate(${(1-e)*3.5}deg)`;
+ hb.style.filter=e<1?`blur(${(1-e)*7}px)`:'none';
+ let landed=0;
+ MG.forEach(m=>{
+  m.els.forEach((el,j)=>{
+   const tt=t-m.t-TRAIL[j],u=tt/D;
+   if(!mangoSrc||tt<0){el.style.opacity=0;return}
+   let y,rot,op;
+   if(u<1){y=lerp(-.25,m.y,u*u);rot=lerp(m.r0,m.r1,u);op=(j===0?1:(j===1?.3:.15))}
+   else{const b=(tt-D)/.16;y=m.y-(b<1?Math.sin(b*Math.PI)*.018:0);rot=m.r1;op=j===0?1:0}
+   const fade=1-seg(t,5.0,5.6);
+   el.style.opacity=op*fade;
+   el.style.transform=`translate(-50%,-50%) translate(${m.x*100/8.5*100}%,0) rotate(${rot}deg)`;
+   el.style.left='0';el.style.top=y*100+'%';
+   el.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;el.style.left=m.x*100+'%';
+   el.style.filter=j&&u<1?'blur(2px)':'none';
+  });
+  if(t>m.t+D)landed++;
+ });
+ const lvl=clamp(landed/N);
+ const hf=$('#hfull');hf.style.clipPath=`inset(${52-52*Math.pow(lvl,.8)}% 0 0 0)`;
+ const ti=seg(t,5.0,5.9);const ti2=$('#title');ti2.style.opacity=ti;ti2.style.transform=`translateY(${(1-ti)*40}px) scale(${.96+.04*ti})`;
+ const n=seg(t,5.6,6.3);if(!navForced)$('nav').style.opacity=n;
+ const s=seg(t,5.8,6.6);$('#sl').style.opacity=s*.95;$('#sr').style.opacity=s*.95;$('#hint').style.opacity=s*.9*(1-seg(P_now,.01,.04));
+}
+let navForced=false,P_now=0;
+// ---------- fit
 function fit(){
  const vw=innerWidth,vh=innerHeight,mob=vw<760;
  $$('.box').forEach(b=>{
   const [px,py]=b.dataset.pos.split(',').map(Number),tp=+b.dataset.top;
   let W,H,L,T;
-  if(mob){H=vh*(b.parentElement.id==='hero'?.58:.54);W=H*16/9;L=(vw-W)*px;T=vh*tp}
-  else{W=Math.max(vw,vh*16/9);H=W*9/16;L=(vw-W)*.5;T=(vh-H)*(b.parentElement.id==='hero'?.7:.5)}
+  if(mob){H=vh*(b.id==='hbox'?.58:.54);W=H*16/9;L=(vw-W)*px;T=vh*tp}
+  else{W=Math.max(vw,vh*16/9);H=W*9/16;L=(vw-W)*.5;T=(vh-H)*(b.id==='hbox'?.7:.5)}
   Object.assign(b.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});
+  b._r={L,T,W,H};
  });
+ const dpr=Math.min(devicePixelRatio||1,2);
+ [['#cvA','#wbox'],['#cvB','#pbox']].forEach(([c,b])=>{const r=$(b)._r,cv=$(c);cv.width=Math.round(r.W*dpr);cv.height=Math.round(r.H*dpr*(c==='#cvB'?1.4:1));cv._k=dpr});
 }
-addEventListener('resize',()=>{fit();target=pos()});fit();
-// load assets
-(async()=>{
- const need=['crate-empty','mango'];
- const [ce,mg]=await Promise.all([load('crate-empty','image/webp'),load('mango','image/webp')]);
- await Promise.all([imgReady(ce),imgReady(mg)]);
- $$('#hero [data-src="crate-empty"]').forEach(i=>{i.src=ce;if(i.id!=='rim')i.classList.add('ok')});
- $$('.mg').forEach(m=>m.src=mg);
- $('#load').classList.add('off');
- const jobs={'crate-full':'image/webp','mangoes':'image/webp','cubes':'image/webp','spiced':'image/webp','pempty':'image/webp','pfull':'image/webp'};
- const full=load('crate-full','image/webp').then(s=>imgReady(s).then(()=>{const i=$('#hero [data-src="crate-full"]');i.src=s;i.classList.add('ok')}));
- setTimeout(()=>$('#hero').classList.add('drop'),250);
- await full;
- setTimeout(()=>$('#hero').classList.add('done'),250+1550+700);
- for(const n of ['mangoes','cubes','spiced','pempty','pfull']){const s=await load(n,'image/webp');await imgReady(s);const i=document.querySelector(`[data-src="${n}"]`);i.src=s;i.classList.add('ok')}
-})();
-// scroll
-const hero=$('#hero'),red=$('#red'),M=$('#mangoes'),C=$('#cubes'),S=$('#spiced'),P=$('#product'),steps=$('#steps'),prod=$('#prod'),track=$('#track'),stage=$('#stage'),pfull=$('#pfull'),spice=$('#spice');
+// ---------- floating-sprites
+const SP=[[.49,.30,-12],[.405,.50,10],[.56,.55,-6]];
+const EX=[[.36,.2],[.64,.3],[.47,.1],[.55,.15]];
+let spriteEls=[];
+function mkSprites(src){$('#sprites').innerHTML=Array.from({length:7},()=>`<img alt="" src="${src}">`).join('');spriteEls=$$('#sprites img')}
+// ---------- scene state
+const hero=$('#hero'),red=$('#red'),WL=$('#world'),PL=$('#product'),steps=$('#steps'),prod=$('#prod'),track=$('#track'),stage=$('#stage'),pfull=$('#pfull'),lid=$('#lid');
 const stp=$$('.stp'),ico=$$('.ico b');let lastStep=-1;
+const I={};['mangoes','cut','burst','cubes','spiced','jare'].forEach(n=>I[n]=$('#i-'+n));
 const pos=()=>{const max=track.offsetHeight-innerHeight;return clamp((scrollY-track.offsetTop)/max)};
-let cur=pos(),target=cur;
-function render(p){
- const max=track.offsetHeight-innerHeight,w=seg(p,.07,.20);
- red.style.transform=`translateY(${(1-w)*100}%)`;
- hero.style.transform=`translateY(${-w*38}%) scale(${1+w*.06})`;hero.style.opacity=1-seg(p,.17,.22);
- const m=seg(p,.17,.25),c=seg(p,.36,.44),sp=seg(p,.52,.60),pr=seg(p,.68,.76);
- const z=p*.05;
- M.style.opacity=m;M.style.transform=`scale(${1+z}) rotate(${(p-.3)*3}deg)`;
- const wipe=(el,w,zz)=>{el.style.opacity=w>0?1:0;el.style.transform=`translateY(${(1-w)*100}%) scale(${1+zz})`};
- wipe(C,c,0);wipe(S,sp,0);wipe(P,pr,0);
- steps.style.opacity=seg(p,.2,.26)*(1-seg(p,.66,.72));
- prod.style.opacity=seg(p,.74,.80);prod.style.pointerEvents=p>.8?'auto':'none';
- // jar fill
- const f=seg(p,.78,.92);pfull.style.clipPath=`inset(${86-f*58}% 0 0 0)`;
- spice.style.opacity=(f>0.02&&f<.98)?1:0;
- const idx=p<.40?0:p<.56?1:2;
- if(idx!==lastStep){lastStep=idx;stp.forEach((e,i)=>e.classList.toggle('on',i===idx));ico.forEach((e,i)=>e.classList.toggle('on',i===idx))}
- const past=(scrollY-track.offsetTop)-max;
- document.body.classList.toggle('dark',p>.2&&past<-innerHeight*.3);
- stage.style.background=p>.1?'#8f0c14':'';
+// canvas drawing
+function drawA(p){
+ const cv=$('#cvA'),c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ const X=x=>x*W,Y=y=>y*H;
+ // slashes
+ const slash=(a,b,p0,p1)=>{
+  const s=lin(p,p0,p1);if(s<=0)return;const e=1-Math.pow(1-s,2.2);
+  const fade=1-seg(p,p1+.004,p1+.03);if(fade<=0)return;
+  const hx=lerp(a[0],b[0],e),hy=lerp(a[1],b[1],e),tt=Math.max(0,e-.55),tx=lerp(a[0],b[0],tt),ty=lerp(a[1],b[1],tt);
+  const g=c.createLinearGradient(X(tx),Y(ty),X(hx),Y(hy));g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.7,`rgba(255,255,255,${.9*fade})`);g.addColorStop(1,`rgba(255,255,255,${fade})`);
+  c.save();c.lineCap='round';c.strokeStyle=g;c.shadowColor='rgba(255,255,255,.8)';c.shadowBlur=W*.01;c.lineWidth=W*.008;
+  c.beginPath();c.moveTo(X(tx),Y(ty));c.lineTo(X(hx),Y(hy));c.stroke();c.restore();
+ };
+ slash([.30,.66],[.76,.16],.300,.330);slash([.36,.82],[.82,.36],.318,.348);
+ // juice
+ const j=lin(p,.375,.47);
+ if(j>0&&j<1){for(let i=0;i<46;i++){const ang=-Math.PI*(.1+.8*rnd(i,5)),v=.25+.5*rnd(i,6),ox=.40+rnd(i,7)*.2,oy=.46;
+   const t=j*1.1;const x=ox+Math.cos(ang)*v*t*.7,y=oy+Math.sin(ang)*v*t*.9+1.4*t*t*.5*(.6+rnd(i,8));
+   c.fillStyle=`rgba(${200+rnd(i,9)*40|0},${225+rnd(i,10)*25|0},${120+rnd(i,11)*60|0},${.85*(1-j)})`;
+   c.beginPath();c.arc(X(x),Y(y),W*(.0025+.004*rnd(i,12)),0,7);c.fill()}}
+ // spice stream
+ const tau=lin(p,.515,.60);
+ if(tau>0&&tau<1){
+  const yL=.55;
+  for(let i=0;i<300;i++){
+   const b=rnd(i,1)*.72,a=tau-b;if(a<0||a>.3)continue;
+   const y=-.05+a*3.4,r=rnd(i,2);
+   const col=b<.26?(r<.8?'#c3170c':'#e0541f'):(r<.5?'#f3e7d2':r<.8?'#8a5a2b':'#c3170c');
+   const x=.5+(r-.5)*.03*(1+y*1.4)+Math.sin(y*14+i)*.004;
+   c.fillStyle=col;
+   if(y<yL){c.beginPath();c.arc(X(x),Y(y),W*(.0028+.0035*rnd(i,3)),0,7);c.fill()}
+   else{const sp=(y-yL)*3;c.globalAlpha=Math.max(0,1-sp*3);c.beginPath();c.arc(X(x+(r-.5)*sp*.5),Y(yL-sp*.05*rnd(i,4)),W*.0025,0,7);c.fill();c.globalAlpha=1}
+  }
+ }
+ // oil
+ const oh=seg(p,.60,.625),ot=seg(p,.645,.668);
+ if(oh>0&&ot<1){
+  const y0=-.02+ot*.5,y1=-.02+oh*.5;if(y1>y0){
+   const x=a=>.5+Math.sin(a*9+p*40)*.003;
+   c.save();c.lineCap='round';
+   const g=c.createLinearGradient(0,Y(y0),0,Y(y1));g.addColorStop(0,'#f6c24a');g.addColorStop(1,'#d68a0e');
+   c.strokeStyle=g;c.lineWidth=W*.0055;c.beginPath();c.moveTo(X(x(y0)),Y(y0));for(let y=y0;y<=y1;y+=.02)c.lineTo(X(x(y)),Y(y));c.stroke();
+   c.strokeStyle='rgba(255,246,200,.8)';c.lineWidth=W*.0016;c.beginPath();c.moveTo(X(x(y0))-W*.0013,Y(y0));c.lineTo(X(x(y1))-W*.0013,Y(y1));c.stroke();
+   if(oh>.9){c.fillStyle=`rgba(230,160,30,${.55*(1-ot)})`;c.beginPath();c.ellipse(X(.5),Y(.51),W*.03*oh,W*.007,0,0,7);c.fill()}
+   c.restore()}
+ }
 }
-function loop(){target=pos();cur+=(target-cur)*.14;if(Math.abs(target-cur)<.0003)cur=target;render(cur);requestAnimationFrame(loop)}
-loop();
+function drawB(p){
+ const cv=$('#cvB'),c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ const X=x=>x*W,Y=y=>(y+.4)*H/1.4;
+ const hh=seg(p,.775,.795),tt=seg(p,.905,.925);
+ if(hh>0&&tt<1){
+  const y0=-.4+tt*.73,y1=-.4+hh*.73;
+  const x=a=>.53+Math.sin(a*11+p*50)*.003;
+  if(y1>y0){c.save();c.lineCap='round';
+   c.strokeStyle='#4b1c0b';c.lineWidth=W*.026*(1-tt*.6);c.beginPath();c.moveTo(X(x(y0)),Y(y0));for(let y=y0;y<=y1;y+=.02)c.lineTo(X(x(y)),Y(y));c.stroke();
+   c.strokeStyle='#9a4a1c';c.lineWidth=W*.006;c.beginPath();c.moveTo(X(x(y0)-.004),Y(y0));c.lineTo(X(x(y1)-.004),Y(y1));c.stroke();
+   c.restore();
+   for(let i=0;i<30;i++){const ph=(rnd(i,1)+p*14)%1,y=y0+(y1-y0)*ph;c.fillStyle=rnd(i,2)<.5?'#c3170c':'#d9a441';c.beginPath();c.arc(X(.53+(rnd(i,3)-.5)*.02),Y(y),W*.0022,0,7);c.fill()}
+   if(y1>.325){c.fillStyle='rgba(75,28,11,.8)';c.beginPath();c.ellipse(X(.53),Y(.335),W*.04,W*.006,0,0,7);c.fill()}}
+ }
+}
+function render(p){
+ P_now=p;
+ const w=seg(p,.05,.16);
+ red.style.transform=`translateY(${(1-w)*100}%)`;
+ hero.style.transform=`translateY(${-w*42}%) scale(${1+w*.05})`;hero.style.opacity=1-seg(p,.15,.19);
+ if(p>.01){navForced=true;$('nav').style.opacity=1}
+ // world visibility
+ const wp=seg(p,.66,.745);
+ WL.style.opacity=p>.05&&wp<1?1:0;WL.style.transform=`translateY(${-wp*100}%)`;
+ PL.style.opacity=wp>0?1:0;PL.style.transform=`translateY(${(1-wp)*100}%)`;
+ // image stack
+ const o={mangoes:seg(p,.15,.175),cut:seg(p,.33,.345),burst:seg(p,.385,.40),cubes:seg(p,.43,.47),spiced:seg(p,.54,.60)};
+ const ord=['mangoes','cut','burst','cubes','spiced'];
+ ord.forEach((n,i)=>{const nx=ord[i+1];I[n].style.opacity=(nx&&o[nx]>=.999)?0:o[n]});
+ const bob=Math.sin(p*60)*.003*(p>.19&&p<.33?1:0);
+ I.mangoes.style.transform=`translateY(${bob*100}%)`;I.cut.style.transform=`translateY(${bob*100}%)`;
+ // sprites (3 float + 4 extras) dropping onto the panel
+ const wr=$('#wbox')._r,hr=$('#hbox')._r;
+ spriteEls.forEach((el,i)=>{
+  const fin=i<3,q=lin(p,.045+i*.012,.16-(fin?0:.02));
+  const sw=wr.W*.105;
+  if(q<=0||(fin&&p>.17)||(!fin&&q>=1)){el.style.opacity=0;return}
+  const tgt=fin?SP[i]:EX[i-3];
+  const crateX=hr.L+hr.W*(.42+.07*(i%4)),crateY=hr.T+hr.H*.42-w*innerHeight*.42*.5;
+  const ex=wr.L+wr.W*(fin?tgt[0]:tgt[0]),ey=wr.T+wr.H*(fin?tgt[1]:1.15);
+  const e=q*q*(fin?1:1.3);
+  const x=lerp(crateX,ex,Math.min(1,q*1.1)),y=lerp(crateY,ey,Math.min(1,e));
+  el.style.width=sw+'px';
+  el.style.transform=`translate(${x-sw/2}px,${y-sw*.45}px) rotate(${(fin?tgt[2]:30)*q+(1-q)*(i*40)}deg)`;
+  el.style.opacity=fin?(1-seg(p,.15,.17))*seg(p,.045+i*.012,.06+i*.012):1;
+ });
+ steps.style.opacity=seg(p,.19,.25)*(1-seg(p,.66,.72));
+ prod.style.opacity=seg(p,.72,.78);prod.style.pointerEvents=p>.8?'auto':'none';
+ // jar fill
+ const f=seg(p,.795,.90);pfull.style.clipPath=`inset(${86-f*56}% 37.5% 17% 43.5%)`;
+ pfull.style.opacity=f>0?1:0;
+ // lid
+ const lu=lin(p,.905,.94);
+ if(lu<=0){lid.style.opacity=0}else{const b=lin(p,.94,.965);const dy=lu<1?-(1-lu*lu*lu)*.42:-Math.sin(b*Math.PI)*.012*(1-b);lid.style.opacity=1;const r=$('#pbox')._r;lid.style.transform=`translateY(${dy*r.H}px)`}
+ drawA(p);drawB(p);
+ const idx=p<.38?0:p<.52?1:2;
+ if(idx!==lastStep){lastStep=idx;stp.forEach((e,i)=>e.classList.toggle('on',i===idx));ico.forEach((e,i)=>e.classList.toggle('on',i===idx))}
+ const max=track.offsetHeight-innerHeight,past=(scrollY-track.offsetTop)-max;
+ document.body.classList.toggle('dark',p>.2&&past<-innerHeight*.3);
+ stage.style.background=p>.165?'#8f0c14':'';
+}
+let cur=0,target=0,T0=null,started=false;
+function loop(now){
+ target=pos();cur+=(target-cur)*.16;if(Math.abs(target-cur)<.0003)cur=target;
+ if(started){if(T0===null)T0=now;let t=(now-T0)/1000;if(cur>.02)t=Math.max(t,7);heroAt(Math.min(t,8))}
+ render(cur);requestAnimationFrame(loop)}
+addEventListener('resize',()=>{fit();target=pos()});
+fit();
+(async()=>{
+ const [ce,cf,mg]=await Promise.all([load('crate-empty'),load('crate-full'),load('mango')]);
+ await Promise.all([setImg($('#hempty'),ce),setImg($('#hfull'),cf),setImg($('#hrim'),ce)]);
+ mangoSrc=mg;MG.forEach(m=>m.els.forEach(e=>e.src=mg));mkSprites(mg);
+ await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=mg});
+ $('#load').classList.add('off');started=true;
+ const q=[['mangoes','i-mangoes'],['cut','i-cut'],['burst','i-burst'],['cubes','i-cubes'],['spiced','i-spiced'],['jare','i-jare'],['jarf','pfull'],['lid','lid'],['plate','plate']];
+ for(const [n,id] of q){const s=await load(n);const el=document.getElementById(id);await setImg(el,s);if(id==='plate')el.style.opacity=1}
+})();
+requestAnimationFrame(loop);
 // product ui
 let price=299,qty=1;const upd=()=>$('#tot').textContent='₹'+price*qty;
 $$('#sz button').forEach(b=>b.onclick=()=>{$$('#sz button').forEach(x=>x.classList.remove('on'));b.classList.add('on');price=+b.dataset.p;upd()});
